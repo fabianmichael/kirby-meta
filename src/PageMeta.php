@@ -72,13 +72,13 @@ class PageMeta
     public function sitemapChangefreq(bool $content = true): ?string
     {
         return $this->get('sitemap_changefreq',
-                defaultFallback: true,
-                siteFallback: true,
-                configFallback: false,
-                respectOverrides: true,
-                content: $content,
-                fallback: null
-            );
+            defaultFallback: true,
+            siteFallback: true,
+            configFallback: false,
+            respectOverrides: true,
+            content: $content,
+            fallback: null
+        ) ?: null;
     }
 
     /**
