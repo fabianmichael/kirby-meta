@@ -3,6 +3,7 @@
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
 use Kirby\Toolkit\I18n;
+use Kirby\Toolkit\Str;
 
 return [
     'meta-text' => [
@@ -92,6 +93,25 @@ return [
                 ? $this->model()->content()->get($this->name)->value()
                 : $value;
         },
+        // `range` extends `number`, but Kirby only resolves a single
+        // `extends` level. These methods and validations therefore have
+        // to be declared again, otherwise every value is discarded.
+        'methods' => [
+            'emptyValue' => function () {
+                return '';
+            },
+            'toNumber' => function ($value): float|null {
+                if ($this->isEmptyValue($value) === true) {
+                    return null;
+                }
+
+                return is_float($value) === true ? $value : (float)Str::float($value);
+            },
+        ],
+        'validations' => [
+            'min',
+            'max',
+        ],
     ],
     'meta-select' => [
         'extends' => 'select',

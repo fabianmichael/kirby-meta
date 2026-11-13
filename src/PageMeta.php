@@ -460,7 +460,17 @@ class PageMeta
             fallback: 0.5
         );
 
-        return (float) max(0, min(1, $priority)); // 0 <= value <= 1
+        // Page content is returned as a Field object. Numeric comparisons
+        // cannot cast that object, so resolve it to its stored value first.
+        if ($priority instanceof Field) {
+            $priority = $priority->value();
+        }
+
+        if (is_numeric($priority) === false) {
+            return null;
+        }
+
+        return max(0.0, min(1.0, (float)$priority)); // 0 <= value <= 1
     }
 
     /**
